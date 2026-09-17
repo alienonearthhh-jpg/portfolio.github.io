@@ -43,6 +43,16 @@
     .event-detail { font-size: 11px; color: var(--muted); }
     .event-year { font-size: 10px; color: var(--muted); letter-spacing: 0.06em; white-space: nowrap; padding-top: 3px; }
 
+    /* gallery */
+    .gallery-group { margin-bottom: 40px; }
+    .gallery-group:last-child { margin-bottom: 0; }
+    .gallery-group-title { font-weight: 700; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .gallery-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; border: 1px solid var(--border); }
+    @media (max-width: 700px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     footer { border-top: 1px solid var(--border); padding: 24px 40px; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
     footer a { color: var(--muted); text-decoration: none; }
 
@@ -119,6 +129,37 @@
           <p class="event-detail">Various concerts and live shows across Thailand. Ongoing freelance coordination work across multiple event formats and scales.</p>
         </div>
         <span class="event-year">2024</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Gallery</div>
+
+    <div class="gallery-group">
+      <div class="gallery-group-title">Grrl Gang</div>
+      <div class="gallery-grid">
+        <img src="assets/grrl-gang-1.jpg" alt="Grrl Gang event photo 1" />
+        <img src="assets/grrl-gang-2.jpg" alt="Grrl Gang event photo 2" />
+        <img src="assets/grrl-gang-3.jpg" alt="Grrl Gang event photo 3" />
+        <img src="assets/grrl-gang-4.jpg" alt="Grrl Gang event photo 4" />
+        <img src="assets/grrl-gang-5.jpg" alt="Grrl Gang event photo 5" />
+        <img src="assets/grrl-gang-6.jpg" alt="Grrl Gang event photo 6" />
+      </div>
+    </div>
+
+    <div class="gallery-group">
+      <div class="gallery-group-title">SXSW</div>
+      <div class="gallery-grid">
+        <img src="assets/sxsw-1.jpg" alt="SXSW event photo 1" />
+        <img src="assets/sxsw-2.jpg" alt="SXSW event photo 2" />
+        <img src="assets/sxsw-3.jpg" alt="SXSW event photo 3" />
+        <img src="assets/sxsw-4.jpg" alt="SXSW event photo 4" />
+        <img src="assets/sxsw-5.jpg" alt="SXSW event photo 5" />
+        <img src="assets/sxsw-6.jpg" alt="SXSW event photo 6" />
+        <img src="assets/sxsw-7.jpg" alt="SXSW event photo 7" />
+        <img src="assets/sxsw-8.jpg" alt="SXSW event photo 8" />
+        <img src="assets/sxsw-9.jpg" alt="SXSW event photo 9" />
       </div>
     </div>
   </div>
