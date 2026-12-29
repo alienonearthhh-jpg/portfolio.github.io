@@ -409,6 +409,39 @@
         Interaction Designer
       </h1>
       <p class="hero-subtitle">Sukanya Sripanha — Sydney, NSW</p>
+      <!-- bouncing objects fly across the title, from b's jotjot share intro -->
+      <canvas id="bounceCv" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;z-index:3"></canvas>
+      <script>
+      (function(){
+        var cv=document.getElementById('bounceCv'),g=cv.getContext('2d'),hero=cv.closest('.hero')||cv.parentElement,sub=hero.querySelector('.hero-subtitle');
+        if(getComputedStyle(hero).position==='static')hero.style.position='relative';
+        var pics=[1,2,3,4,5,6].map(function(i){var im=new Image();im.src='/assets/bounce/flower'+i+'.webp';return im;});
+        var cur=Math.floor(Math.random()*6),x=0,y=0,dx=1.7,dy=1.1,W=0,H=0,raf=0,vis=true,top0=0;
+        var pace=matchMedia('(prefers-reduced-motion: reduce)').matches?0.5:1;
+        function fit(){
+          var d=window.devicePixelRatio||1,hr=hero.getBoundingClientRect(),sr=sub.getBoundingClientRect();
+          var pad=Math.min(140,innerWidth*0.12);
+          W=document.documentElement.clientWidth;top0=-pad;H=(sr.bottom-hr.top)+pad*1.6;
+          cv.style.left=(-hr.left)+'px';cv.style.top=top0+'px';cv.style.width=W+'px';cv.style.height=H+'px';
+          cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);
+          if(!x){x=W*0.25;y=H*0.5;}
+        }
+        function swap(){var n;do{n=Math.floor(Math.random()*6);}while(n===cur);cur=n;}
+        function frame(){
+          var s=Math.max(90,Math.min(170,W*0.13));
+          g.clearRect(0,0,W,H);
+          x+=dx*pace;y+=dy*pace;
+          if(x<=s/2||x>=W-s/2){dx*=-1;x=Math.max(s/2,Math.min(W-s/2,x));swap();}
+          if(y<=s/2||y>=H-s/2){dy*=-1;y=Math.max(s/2,Math.min(H-s/2,y));swap();}
+          var im=pics[cur];
+          if(im.complete&&im.naturalWidth){var k=s/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;g.drawImage(im,x-w/2,y-h/2,w,h);}
+          if(vis)raf=requestAnimationFrame(frame);else raf=0;
+        }
+        if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame);}).observe(sub);
+        addEventListener('resize',fit);fit();setTimeout(fit,400);raf=requestAnimationFrame(frame);
+      })();
+      </script>
+
 
       <div style="position: relative;">
         <div class="work-list">
