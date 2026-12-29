@@ -1,665 +1,443 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" href="/favicon.png" type="image/png">
-    <link rel="icon" href="/favicon.png" type="image/png">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sukanya Sripanha — Interaction Design</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
-    /* ─── tokens ─────────────────────────────────── */
-    :root {
-      --bg:        #FFFFFF;
-      --ink:       #1A1A18;
-      --muted:     #8A8A84;
-      --border:    #C8C4BC;
-      --accent:    #C94C28;
-      --mono:      'Space Mono', monospace;
-    }
-
-    /* ─── reset ──────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.7;
-      
-    }
-
-    /* ─── page wrapper ───────────────────────────── */
-    .page {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 40px;
-    }
-
-    /* ─── nav ────────────────────────────────────── */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 32px 0 0;
-      letter-spacing: 0.08em;
-      font-size: 11px;
-      text-transform: uppercase;
-    }
-    .nav-logo {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 700;
-      font-size: 22px;
-      letter-spacing: -0.01em;
-      line-height: 1;
-      text-transform: none;
-    }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a {
-      color: var(--ink);
-      text-decoration: none;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ─── hero ───────────────────────────────────── */
-    .hero {
-      padding: 80px 0 60px;
-    }
-    .hero-title {
-      font-size: clamp(20px, 3.2vw, 36px);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.15;
-      text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .hero-subtitle {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    /* ─── work list ──────────────────────────────── */
-    .work-list {
-      position: relative;
-      min-height: 380px;
-    }
-    .work-item {
-      position: absolute;
-      line-height: 1.5;
-    }
-    .work-item .num {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .work-item .title {
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .work-item .meta {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .work-item a {
-      text-decoration: none;
-      color: inherit;
-    }
-    .work-item a:hover .title { color: var(--accent); }
-
-    /* cascading diagonal positions */
-    .work-item:nth-child(1) { left: 0;    top: 0; }
-    .work-item:nth-child(2) { left: 28%;  top: 80px; }
-    .work-item:nth-child(3) { left: 0;    top: 190px; }
-    .work-item:nth-child(4) { left: 28%;  top: 270px; }
-
-    /* ─── portrait cluster ───────────────────────── */
-    .portrait-cluster {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: flex-end;
-    }
-    .portrait-cluster .cluster-links {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      text-align: right;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 8px;
-    }
-    .portrait-cluster .cluster-links a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .portrait-cluster .cluster-links a:hover { opacity: .7; }
-
-    .img-placeholder {
-      width: 120px;
-      height: 80px;
-      background: var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      color: var(--muted);
-      letter-spacing: .04em;
-      text-align: center;
-    }
-
-    /* ─── divider ────────────────────────────────── */
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
-
-    /* ─── section shared ─────────────────────────── */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 32px;
-    }
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .section-nav {
-      display: flex;
-      gap: 24px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .section-nav a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .section-nav a:hover { opacity: .7; }
-
-    /* ─── about ──────────────────────────────────── */
-    #about { padding: 72px 0 80px; }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-    .about-text p { margin-bottom: 16px; font-size: 13px; }
-    .about-text p:last-child { margin-bottom: 0; }
-
-    .photo-placeholder {
-      width: 100%;
-      aspect-ratio: 4/3;
-      background: var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: .04em;
-    }
-    .about-photo {
-      width: 100%;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      filter: grayscale(1);
-      display: block;
-    }
-
-    /* ─── education grid ─────────────────────────── */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px 48px;
-      margin-top: 40px;
-    }
-    .edu-item .year {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 3px;
-    }
-    .edu-item .school {
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      line-height: 1.5;
-    }
-    .edu-item .degree {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.5;
-    }
-
-    /* ─── skills strip ───────────────────────────── */
-    .skills-strip {
-      margin-top: 48px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
-    }
-    .skills-label {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-    }
-    .skills-list span {
-      color: var(--ink);
-    }
-
-    /* ─── projects ───────────────────────────────── */
-    #projects { padding: 72px 0 80px; }
-
-    .project-list {
-      margin-top: 40px;
-    }
-    .project-row {
-      display: grid;
-      grid-template-columns: 48px 1fr auto;
-      align-items: start;
-      gap: 20px;
-      padding: 28px 0;
-      border-top: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
-    }
-    .project-row:last-child { border-bottom: 1px solid var(--border); }
-    .project-row:hover .project-title { color: var(--accent); }
-    .project-num {
-      font-size: 10px;
-      color: var(--muted);
-      padding-top: 4px;
-    }
-    .project-title {
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color .2s;
-    }
-    .project-desc {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 6px;
-      max-width: 500px;
-      line-height: 1.7;
-    }
-    .project-tag {
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-top: 4px;
-      white-space: nowrap;
-      text-align: right;
-    }
-
-    /* ─── contact ────────────────────────────────── */
-    #contact { padding: 72px 0 80px; }
-
-    .contact-body {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .contact-row {
-      display: flex;
-      gap: 32px;
-      font-size: 12px;
-    }
-    .contact-label {
-      width: 100px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      flex-shrink: 0;
-      text-transform: uppercase;
-      font-size: 10px;
-      padding-top: 2px;
-    }
-    .contact-val a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .contact-val a:hover { color: var(--accent); }
-
-    /* ─── footer ─────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0 40px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--ink); }
-
-    /* ─── responsive ─────────────────────────────── */
-    @media (max-width: 700px) {
-      .page { padding: 0 20px; }
-      .about-grid { grid-template-columns: 1fr; }
-      .edu-grid { grid-template-columns: 1fr; gap: 24px; }
-      .work-list { min-height: 520px; }
-      .work-item:nth-child(1) { left: 0; top: 0; }
-      .work-item:nth-child(2) { left: 0; top: 110px; }
-      .work-item:nth-child(3) { left: 0; top: 220px; }
-      .work-item:nth-child(4) { left: 0; top: 330px; }
-      .portrait-cluster { display: none; }
-      .project-row { grid-template-columns: 36px 1fr; }
-      .project-tag { display: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sukanya Sripanha — Interaction Design</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E4E1E6}
+@keyframes on{to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.w{opacity:0;animation:on 0s linear forwards}
+.tap{opacity:0;animation:on 0s linear 2.8s forwards, blink 1.6s ease-in-out 2.8s infinite}
+@media (prefers-reduced-motion: reduce){.w,.tap{opacity:1;animation:none}}
+html,body{margin:0;background:#E4E1E6}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;box-sizing:border-box}
+.wrap a{display:block;width:100%;max-width:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap svg{max-height:calc(100svh - 32px)}
+@media (max-width:700px){.wrap{padding:16px 10px}}
+.wrap svg [class^="bg"]{transition:fill .6s ease}
+.wrap svg [class^="obj"]{transition:opacity .6s ease}
+</style>
 </head>
 <body>
+<div class="wrap">
+<a href="/home/" aria-label="Tap anywhere to enter B's portfolio">
+<svg viewBox="0 0 1440 900" role="img" aria-label="Typewriter words scattered over three lavender print panels: a bowl on a pottery wheel, photobooth portraits of B and tulips, lighting up in turn." style="width: 100%; height: auto; display: block; background: #F7F5F1; box-shadow: 0 1px 2px rgba(0,0,0,0.08); font-family: 'Space Mono', 'IBM Plex Sans Thai', monospace">
+<defs>
+<filter id="cpInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="0.5"></feGaussianBlur></filter>
+<filter id="cpBleed" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="8" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="2.2"></feGaussianBlur></filter>
+<filter id="cpGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"></feGaussianBlur><feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="s"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="s"></feMergeNode></feMerge></filter>
+<filter id="cpEdge" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+<filter id="cpGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0 0.3  0 0 0 0.55 -0.12"></feColorMatrix><feComposite in2="SourceGraphic" operator="in"></feComposite></filter>
+<radialGradient id="cpVig" cx="50%" cy="50%" r="70%"><stop offset="55%" stop-color="#F7F5F1" stop-opacity="0"></stop><stop offset="100%" stop-color="#4A3A55" stop-opacity="0.18"></stop></radialGradient>
+</defs>
 
-<!-- ════════════════════════════════════════
-     SECTION 1 — LANDING / WORKS
-════════════════════════════════════════ -->
-<section id="works">
-  <div class="page">
-    <nav>
-      <span class="nav-logo">Bb</span>
-      <div class="nav-links">
-        <a href="#about">About Me</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+<g filter="url(#cpEdge)"><rect x="560" y="70" width="320" height="230" class="bg0" fill="#ECE7F1" style="transition: fill .6s ease"></rect><rect x="560" y="70" width="320" height="230" fill="url(#cpVig)"></rect><rect x="560" y="70" width="320" height="230" fill="#000" filter="url(#cpGrain)"></rect></g>
+<g filter="url(#cpEdge)"><rect x="560" y="320" width="320" height="230" class="bg1" fill="#ECE7F1" style="transition: fill .6s ease"></rect><rect x="560" y="320" width="320" height="230" fill="url(#cpVig)"></rect><rect x="560" y="320" width="320" height="230" fill="#000" filter="url(#cpGrain)"></rect></g>
+<g filter="url(#cpEdge)"><rect x="560" y="570" width="320" height="230" class="bg2" fill="#ECE7F1" style="transition: fill .6s ease"></rect><rect x="560" y="570" width="320" height="230" fill="url(#cpVig)"></rect><rect x="560" y="570" width="320" height="230" fill="#000" filter="url(#cpGrain)"></rect></g>
 
-    <div class="hero">
-      <h1 class="hero-title">
-        I'm B<br>
-        Interaction Designer
-      </h1>
-      <p class="hero-subtitle">Sukanya Sripanha — Sydney, NSW</p>
+<g class="obj0" opacity="0.45" style="transition: opacity .6s ease" filter="url(#cpEdge)">
+<image href="/assets/landing/pottery.jpg" x="560" y="70" width="320" height="230" preserveAspectRatio="xMidYMid slice" style="mix-blend-mode: multiply" aria-label="A clay bowl spinning on a pottery wheel"></image>
+</g>
 
-      <div style="position: relative;">
-        <div class="work-list">
+<g class="obj1" opacity="0.45" style="transition: opacity .6s ease" filter="url(#cpEdge)">
+<image href="/assets/landing/photobooth.jpg" x="560" y="320" width="320" height="230" preserveAspectRatio="xMidYMid slice" style="mix-blend-mode: multiply" aria-label="Photobooth portrait of B"></image>
+</g>
 
-          <div class="work-item">
-            <div class="num">1</div>
-            <a href="/freelance">
-              <div class="title">Visual & Brand Work</div>
-              <div class="meta">Freelance — 2020–Present</div>
-            </a>
-          </div>
+<g class="obj2" opacity="0.45" style="transition: opacity .6s ease" filter="url(#cpEdge)">
+<image href="/assets/landing/tulips.jpg" x="560" y="570" width="320" height="230" preserveAspectRatio="xMidYMid slice" style="mix-blend-mode: multiply" aria-label="Tulips, photographed on film"></image>
+</g>
 
-          <div class="work-item">
-            <div class="num">2</div>
-            <a href="projects/interactive-museum/index.html">
-              <div class="title">Interactive Museum</div>
-              <div class="meta">Interactive Media — 2025</div>
-            </a>
-          </div>
+<text class="w" x="1148" y="344" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:0ms">QUIETLY</text>
+<text class="w" x="1085" y="173" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:8ms">FOR</text>
+<text class="w" x="679" y="458" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:16ms">I</text>
+<text class="w" x="371" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:24ms">THE</text>
+<text class="w" x="252" y="591" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:32ms">S</text>
+<text class="w" x="21" y="382" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:40ms">2)</text>
+<text class="w" x="1134" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:48ms">A</text>
+<text class="w" x="518" y="781" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:56ms">*</text>
+<text class="w" x="154" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:64ms">N</text>
+<text class="w" x="1134" y="211" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:72ms">SCREEN</text>
+<text class="w" x="455" y="173" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:80ms">THEM</text>
+<text class="w" x="91" y="648" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:88ms">LISTEN</text>
+<text class="w" x="539" y="192" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:96ms">QUIETLY</text>
+<text class="w" x="959" y="553" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:104ms">(!)</text>
+<text class="w" x="371" y="515" font-size="13" font-weight="700" fill="#2B2630" style="animation-delay:112ms">บ้าน</text>
+<text class="w" x="756" y="458" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:120ms">SOMEONE</text>
+<text class="w" x="280" y="629" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:128ms">LIGHT</text>
+<text class="w" x="1281" y="59" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:136ms">AGAIN</text>
+<text class="w" x="1330" y="667" font-size="13" font-weight="700" fill="#6B4466" style="animation-delay:144ms">แม่</text>
+<text class="w" x="756" y="686" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:152ms">. . . .</text>
+<text class="w" x="1113" y="401" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:160ms">ISAN</text>
+<text class="w" x="756" y="648" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:168ms">. . . .</text>
+<text class="w" x="987" y="173" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:176ms">X</text>
+<text class="w" x="693" y="401" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:184ms">WIRE</text>
+<text class="w" x="1120" y="667" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:192ms">A:</text>
+<text class="w" x="126" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:200ms">U</text>
+<text class="w" x="28" y="40" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:208ms">I&#x27;M B — INTERACTION DESIGNER</text>
+<text class="w" x="763" y="230" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:216ms">SCREEN</text>
+<text class="w" x="1225" y="686" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:224ms">LIGHT</text>
+<text class="w" x="1246" y="743" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:232ms">YEAH.</text>
+<text class="w" x="770" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:240ms">I</text>
+<text class="w" x="679" y="439" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:248ms">P</text>
+<text class="w" x="945" y="116" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:256ms">X</text>
+<text class="w" x="973" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:264ms">X</text>
+<text class="w" x="1022" y="135" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:272ms">X</text>
+<text class="w" x="952" y="477" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:280ms">TAP HOLD TAP HOLD</text>
+<text class="w" x="350" y="591" font-size="13" font-weight="400" fill="#2B2630" style="animation-delay:288ms">ถุง</text>
+<text class="w" x="413" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:296ms">SOMEONE</text>
+<text class="w" x="378" y="781" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:304ms">FILM</text>
+<text class="w" x="56" y="477" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:312ms">MAKE IT AGAIN</text>
+<text class="w" x="301" y="648" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:320ms">HELLO</text>
+<text class="w" x="98" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:328ms">O</text>
+<text class="w" x="98" y="325" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:336ms">THAT SOMEONE KEEPS</text>
+<text class="w" x="693" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:344ms">CARRY</text>
+<text class="w" x="980" y="192" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:352ms">X</text>
+<text class="w" x="1120" y="610" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:360ms">]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]</text>
+<text class="w" x="350" y="610" font-size="13" font-weight="700" fill="#6B4466" style="animation-delay:368ms">แม่</text>
+<text class="w" x="1120" y="553" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:376ms">]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]</text>
+<text class="w" x="140" y="572" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:384ms">BEFORE</text>
+<text class="w" x="357" y="78" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:392ms">WIRE</text>
+<text class="w" x="665" y="211" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:400ms">TOUCH</text>
+<text class="w" x="882" y="629" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:408ms">AGAIN</text>
+<text class="w" x="798" y="515" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:416ms">SCREEN</text>
+<text class="w" x="1099" y="154" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:424ms">ISAN</text>
+<text class="w" x="105" y="534" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:432ms">FIRST</text>
+<text class="w" x="679" y="477" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:440ms">P</text>
+<text class="w" x="21" y="211" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:448ms">. . . . . . . . . . . . . . . . . . . . . . . . . .</text>
+<text class="w" x="882" y="515" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:456ms">HERE</text>
+<text class="w" x="1120" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:464ms">M</text>
+<text class="w" x="665" y="78" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:472ms">THREAD</text>
+<text class="w" x="1029" y="230" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:480ms">DECIDES</text>
+<text class="w" x="966" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:488ms">WE</text>
+<text class="w" x="637" y="781" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:496ms">MOMENT</text>
+<text class="w" x="1330" y="458" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:504ms">SCREEN</text>
+<text class="w" x="770" y="116" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:512ms">CARE</text>
+<text class="w" x="1106" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:520ms">-</text>
+<text class="w" x="21" y="363" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:528ms">1)</text>
+<text class="w" x="994" y="363" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:536ms">M</text>
+<text class="w" x="1323" y="325" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:544ms">YEAH.</text>
+<text class="w" x="840" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:552ms">BEFORE</text>
+<text class="w" x="1057" y="192" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:560ms">PAPER</text>
+<text class="w" x="1099" y="135" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:568ms">HOME</text>
+<text class="w" x="1001" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:576ms">U</text>
+<text class="w" x="1351" y="686" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:584ms">YOU</text>
+<text class="w" x="378" y="382" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:592ms">QUIETLY</text>
+<text class="w" x="1022" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:600ms">I</text>
+<text class="w" x="966" y="211" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:608ms">X</text>
+<text class="w" x="931" y="173" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:616ms">CARE</text>
+<text class="w" x="1043" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:632ms">N</text>
+<text class="w" x="616" y="268" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:640ms">FABRIC</text>
+<text class="w" x="490" y="135" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:648ms">A</text>
+<text class="w" x="21" y="230" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:656ms">. . . . . . . . . . . . . . . . . . . . . . . . . .</text>
+<text class="w" x="504" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:664ms">* * *</text>
+<text class="w" x="854" y="268" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:672ms">FABRIC</text>
+<text class="w" x="56" y="401" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:680ms">SKETCH IT OUT</text>
+<text class="w" x="987" y="629" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:688ms">TOUCH</text>
+<text class="w" x="700" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:696ms">FRAME</text>
+<text class="w" x="329" y="344" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:704ms">SYDNEY</text>
+<text class="w" x="266" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:712ms">THEM</text>
+<text class="w" x="553" y="116" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:720ms">TOUCH</text>
+<text class="w" x="833" y="211" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:728ms">AGAIN</text>
+<text class="w" x="784" y="781" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:736ms">/ \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \</text>
+<text class="w" x="1232" y="40" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:744ms">SYDNEY · 2026</text>
+<text class="w" x="1225" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:752ms">FABRIC</text>
+<text class="w" x="1120" y="629" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:760ms">]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]</text>
+<text class="w" x="840" y="363" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:768ms">FOR</text>
+<text class="w" x="1141" y="116" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:776ms">SIGNAL</text>
+<text class="w" x="21" y="496" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:784ms">8)</text>
+<text class="w" x="651" y="515" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:792ms">HOME</text>
+<text class="w" x="21" y="401" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:800ms">3)</text>
+<text class="w" x="287" y="78" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:808ms">FABRIC</text>
+<text class="w" x="994" y="325" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:816ms">H</text>
+<text class="w" x="1050" y="268" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:824ms">ARE</text>
+<text class="w" x="231" y="781" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:832ms">(!)</text>
+<text class="w" x="938" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:840ms">A</text>
+<text class="w" x="56" y="458" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:848ms">CALL HOME</text>
+<text class="w" x="931" y="97" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:856ms">X</text>
+<text class="w" x="882" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:864ms">(PIP, SAYING HELLO, 2025.)</text>
+<text class="w" x="21" y="420" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:872ms">4)</text>
+<text class="w" x="1092" y="306" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:880ms">PAPER</text>
+<text class="w" x="658" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:888ms">WE</text>
+<text class="w" x="994" y="534" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:896ms">DECIDES</text>
+<text class="w" x="252" y="610" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:904ms">T</text>
+<text class="w" x="532" y="534" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:912ms">AGAIN</text>
+<text class="w" x="210" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:920ms">M</text>
+<text class="w" x="1050" y="97" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:928ms">X</text>
+<text class="w" x="21" y="477" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:936ms">7)</text>
+<text class="w" x="1099" y="325" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:944ms">YEAH.</text>
+<text class="w" x="553" y="249" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:952ms">WIRE</text>
+<text class="w" x="63" y="610" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:960ms">TAP</text>
+<text class="w" x="203" y="78" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:968ms">PAPER</text>
+<text class="w" x="329" y="97" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:976ms">I</text>
+<text class="w" x="427" y="553" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:984ms">TOUCH</text>
+<text class="w" x="483" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:992ms">***********</text>
+<text class="w" x="1050" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1000ms">H</text>
+<text class="w" x="567" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1008ms">BEFORE</text>
+<text class="w" x="350" y="458" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1016ms">TAP</text>
+<text class="w" x="882" y="78" font-size="11" font-weight="700" fill="#8D8797" style="animation-delay:1024ms">THE</text>
+<text class="w" x="1036" y="116" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1032ms">X</text>
+<text class="w" x="1372" y="268" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1048ms">PAPER</text>
+<text class="w" x="126" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1056ms">F</text>
+<text class="w" x="273" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1064ms">T</text>
+<text class="w" x="427" y="97" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1072ms">LIGHT</text>
+<text class="w" x="490" y="116" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1080ms">R</text>
+<text class="w" x="406" y="800" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1088ms">SO</text>
+<text class="w" x="1274" y="420" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1096ms">THREAD</text>
+<text class="w" x="1372" y="781" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1104ms">YOU</text>
+<text class="w" x="112" y="743" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1112ms">HELLO</text>
+<text class="w" x="518" y="667" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1120ms">*</text>
+<text class="w" x="1015" y="211" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1128ms">X</text>
+<text class="w" x="882" y="401" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1136ms">THEM</text>
+<text class="w" x="490" y="173" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1144ms">E</text>
+<text class="w" x="252" y="648" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1152ms">N</text>
+<text class="w" x="756" y="629" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1160ms">. . . . . .</text>
+<text class="w" x="56" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1168ms">TAP THE TAG</text>
+<text class="w" x="1120" y="515" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1176ms">]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]</text>
+<text class="w" x="1050" y="648" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1184ms">FRAME</text>
+<text class="w" x="1078" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1192ms">N</text>
+<text class="w" x="42" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1200ms">A</text>
+<text class="w" x="1141" y="363" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1208ms">WHERE</text>
+<text class="w" x="21" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1216ms">5)</text>
+<text class="w" x="980" y="496" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1224ms">TAP HOLD TAP HOLD</text>
+<text class="w" x="1260" y="458" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1232ms">SIGNAL</text>
+<text class="w" x="931" y="686" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1240ms">STAR</text>
+<text class="w" x="182" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1248ms">TRACES</text>
+<text class="w" x="329" y="306" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1256ms">HOME</text>
+<text class="w" x="490" y="97" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1264ms">T</text>
+<text class="w" x="980" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1272ms">D</text>
+<text class="w" x="728" y="420" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1280ms">LISTEN</text>
+<text class="w" x="357" y="192" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1288ms">I</text>
+<text class="w" x="994" y="344" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1296ms">O</text>
+<text class="w" x="294" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1304ms">S</text>
+<text class="w" x="959" y="724" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1312ms">SO</text>
+<text class="w" x="1246" y="382" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1320ms">WIRE</text>
+<text class="w" x="504" y="629" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1328ms">THEM</text>
+<text class="w" x="490" y="230" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1336ms">SOMEONE</text>
+<text class="w" x="1316" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1344ms">THEM</text>
+<text class="w" x="658" y="591" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1352ms">SOMEONE</text>
+<text class="w" x="1288" y="363" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1368ms">QUIETLY</text>
+<text class="w" x="840" y="401" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1376ms">TAP</text>
+<text class="w" x="28" y="800" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1384ms">WIRE</text>
+<text class="w" x="763" y="762" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1392ms">QUIETLY</text>
+<text class="w" x="483" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1400ms">*** *** ***</text>
+<text class="w" x="294" y="325" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1408ms">(!)</text>
+<text class="w" x="42" y="173" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1416ms">STAR</text>
+<text class="w" x="1057" y="591" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1424ms">?</text>
+<text class="w" x="21" y="458" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1432ms">6)</text>
+<text class="w" x="42" y="268" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1440ms">IS</text>
+<text class="w" x="1225" y="116" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1448ms">THEM</text>
+<text class="w" x="350" y="553" font-size="13" font-weight="400" fill="#2B2630" style="animation-delay:1456ms">ชาย</text>
+<text class="w" x="1260" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1464ms">NFC</text>
+<text class="w" x="1148" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1472ms">D</text>
+<text class="w" x="371" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1480ms">TAP</text>
+<text class="w" x="602" y="534" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1488ms">CARRY</text>
+<text class="w" x="196" y="743" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1496ms">FABRIC</text>
+<text class="w" x="840" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1504ms">CARRY</text>
+<text class="w" x="91" y="344" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1512ms">PAPER</text>
+<text class="w" x="182" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1520ms">D</text>
+<text class="w" x="1120" y="496" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1528ms">Q:  WHO HOLDS THE THREAD?</text>
+<text class="w" x="147" y="249" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1536ms">THEM</text>
+<text class="w" x="252" y="553" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1544ms">L</text>
+<text class="w" x="756" y="667" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1552ms">. . . . . .</text>
+<text class="w" x="252" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1560ms">N</text>
+<text class="w" x="56" y="382" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1568ms">LISTEN</text>
+<text class="w" x="371" y="743" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1576ms">BEFORE</text>
+<text class="w" x="896" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1584ms">TAP HOLD TAP</text>
+<text class="w" x="77" y="667" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1592ms">SIGNAL</text>
+<text class="w" x="56" y="496" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1600ms">CHECK THE WEATHER</text>
+<text class="w" x="147" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1608ms">R</text>
+<text class="w" x="994" y="382" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1616ms">E</text>
+<text class="w" x="1120" y="534" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1624ms">]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]</text>
+<text class="w" x="490" y="192" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1632ms">S</text>
+<text class="w" x="385" y="496" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1640ms">FABRIC</text>
+<text class="w" x="406" y="686" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1648ms">TAP</text>
+<text class="w" x="784" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1656ms">NFC</text>
+<text class="w" x="847" y="458" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1664ms">CONNECT</text>
+<text class="w" x="1064" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1672ms">O</text>
+<text class="w" x="147" y="97" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1680ms">HOME</text>
+<text class="w" x="49" y="705" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1688ms">ARE</text>
+<text class="w" x="742" y="572" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1696ms">LISTEN</text>
+<text class="w" x="616" y="610" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1704ms">HERE</text>
+<text class="w" x="952" y="591" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1712ms">HOME</text>
+<text class="w" x="1211" y="439" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1720ms">(!)</text>
+<text class="w" x="1085" y="477" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1728ms">SYDNEY</text>
+<text class="w" x="483" y="743" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1736ms">*** *** ***</text>
+<text class="w" x="1358" y="154" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1744ms">SO</text>
+<text class="w" x="532" y="781" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1752ms">QUIETLY</text>
+<text class="w" x="1092" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1760ms">D</text>
+<text class="w" x="959" y="135" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1768ms">X</text>
+<text class="w" x="987" y="268" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1776ms">THEM</text>
+<text class="w" x="56" y="363" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1784ms">NOTICE</text>
+<text class="w" x="791" y="78" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1792ms">SYDNEY</text>
+<text class="w" x="252" y="629" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1800ms">E</text>
+<text class="w" x="504" y="686" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1808ms">* * *</text>
+<text class="w" x="952" y="572" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1816ms">AGAIN</text>
+<text class="w" x="70" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1824ms">R</text>
+<text class="w" x="119" y="135" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1832ms">SYDNEY</text>
+<text class="w" x="350" y="572" font-size="13" font-weight="400" fill="#2B2630" style="animation-delay:1840ms">ผ้า</text>
+<text class="w" x="98" y="306" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1848ms">OH TO BE A THING</text>
+<text class="w" x="924" y="458" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1856ms">TAP HOLD TAP HOLD</text>
+<text class="w" x="217" y="515" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1864ms">PAPER</text>
+<text class="w" x="413" y="116" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1872ms">THE</text>
+<text class="w" x="1078" y="686" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1880ms">FIRST</text>
+<text class="w" x="868" y="420" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1888ms">TAP HOLD</text>
+<text class="w" x="525" y="382" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1896ms">CARE</text>
+<text class="w" x="959" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1904ms">R</text>
+<text class="w" x="497" y="591" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1912ms">HELLO</text>
+<text class="w" x="252" y="572" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1920ms">I</text>
+<text class="w" x="1064" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1928ms">A</text>
+<text class="w" x="1001" y="192" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1936ms">X</text>
+<text class="w" x="35" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1944ms">FIRST</text>
+<text class="w" x="826" y="97" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1952ms">HAND</text>
+<text class="w" x="98" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1960ms">SOMEONE</text>
+<text class="w" x="665" y="496" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1968ms">BEFORE</text>
+<text class="w" x="231" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:1976ms">E</text>
+<text class="w" x="266" y="534" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:1984ms">TRACES</text>
+<text class="w" x="490" y="154" font-size="11" font-weight="700" fill="#2B2630" style="animation-delay:1992ms">C</text>
+<text class="w" x="427" y="762" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2000ms">TOUCH</text>
+<text class="w" x="308" y="496" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:2008ms">BEFORE</text>
+<text class="w" x="455" y="781" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2016ms">TAP</text>
+<text class="w" x="938" y="648" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2024ms">THE</text>
+<text class="w" x="945" y="534" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2032ms">WE</text>
+<text class="w" x="1120" y="572" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2040ms">]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]</text>
+<text class="w" x="952" y="59" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:2048ms">?</text>
+<text class="w" x="924" y="78" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2056ms">XXX  //////////  XXX</text>
+<text class="w" x="1169" y="705" font-size="11" font-weight="700" fill="#8D8797" style="animation-delay:2064ms">BUTTON</text>
+<text class="w" x="1008" y="154" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2072ms">X</text>
+<text class="w" x="168" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2080ms">A</text>
+<text class="w" x="70" y="515" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2088ms">FILM</text>
+<text class="w" x="266" y="686" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2096ms">LISTEN</text>
+<text class="w" x="1120" y="591" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2104ms">]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]  ]</text>
+<text class="w" x="1232" y="249" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2112ms">DECIDES</text>
+<text class="w" x="1316" y="97" font-size="11" font-weight="700" fill="#8D8797" style="animation-delay:2120ms">IS</text>
+<text class="w" x="357" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2128ms">TRACES</text>
+<text class="w" x="140" y="686" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2136ms">FABRIC</text>
+<text class="w" x="56" y="420" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2144ms">WIRE THE NFC READER</text>
+<text class="w" x="1141" y="268" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:2152ms">(!)</text>
+<text class="w" x="189" y="724" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2160ms">G</text>
+<text class="w" x="1162" y="287" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2168ms">E</text>
+<text class="w" x="518" y="173" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2176ms">SOMEONE</text>
+<text class="w" x="917" y="610" font-size="11" font-weight="400" fill="#2B2630" style="animation-delay:2184ms">HOLD</text>
+<text class="w" x="714" y="629" font-size="11" font-weight="400" fill="#8D8797" style="animation-delay:2192ms">YOU</text>
+<text class="w" x="28" y="832" font-size="11" fill="#2B2630" style="animation-delay:2200ms">THIS</text>
+<text class="w" x="108" y="832" font-size="11" fill="#2B2630" style="animation-delay:2240ms">(!)</text>
+<text class="w" x="189" y="832" font-size="11" fill="#2B2630" style="animation-delay:2280ms">COULD</text>
+<text class="w" x="270" y="832" font-size="11" fill="#2B2630" style="animation-delay:2320ms">(!)</text>
+<text class="w" x="350" y="832" font-size="11" fill="#2B2630" style="animation-delay:2360ms">BE</text>
+<text class="w" x="431" y="832" font-size="11" fill="#2B2630" style="animation-delay:2400ms">(!)</text>
+<text class="w" x="512" y="832" font-size="11" fill="#2B2630" style="animation-delay:2440ms">THE</text>
+<text class="w" x="592" y="832" font-size="11" fill="#2B2630" style="animation-delay:2480ms">(!)</text>
+<text class="w" x="673" y="832" font-size="11" fill="#2B2630" style="animation-delay:2520ms">MOMENT</text>
+<text class="w" x="754" y="832" font-size="11" fill="#2B2630" style="animation-delay:2560ms">(!)</text>
+<text class="w" x="835" y="832" font-size="11" fill="#2B2630" style="animation-delay:2600ms">BEFORE</text>
+<text class="w" x="915" y="832" font-size="11" fill="#2B2630" style="animation-delay:2640ms">(!)</text>
+<text class="w" x="996" y="832" font-size="11" fill="#2B2630" style="animation-delay:2680ms">SOMEONE</text>
+<text class="w" x="1077" y="832" font-size="11" fill="#2B2630" style="animation-delay:2720ms">(!)</text>
+<text class="w" x="1157" y="832" font-size="11" fill="#2B2630" style="animation-delay:2760ms">SAYS</text>
+<text class="w" x="1238" y="832" font-size="11" fill="#2B2630" style="animation-delay:2800ms">(!)</text>
+<text class="w" x="1319" y="832" font-size="11" fill="#2B2630" style="animation-delay:2840ms">hello</text>
 
-          <div class="work-item">
-            <div class="num">3</div>
-            <a href="projects/pip/index.html">
-              <div class="title">PIP</div>
-              <div class="meta">Digital Experience Design — 2025</div>
-            </a>
-          </div>
-
-          <div class="work-item">
-            <div class="num">4</div>
-            <a href="projects/pet-connect/index.html">
-              <div class="title">Pet Connect</div>
-              <div class="meta">Fundamentals of Interaction Design — 2025</div>
-            </a>
-          </div>
-
-        </div>
-
-        <!-- portrait cluster — replace img-placeholder with <img src="your-photo.jpg"> -->
-        <div class="portrait-cluster">
-          <img src="assets/1.jpg" style="width:120px;height:80px;object-fit:cover;filter:grayscale(1);display:block;" />
-          <img src="assets/2.jpg" style="width:120px;height:80px;object-fit:cover;filter:grayscale(1);display:block;" />
-          <img src="assets/3.jpg" style="width:120px;height:80px;object-fit:cover;filter:grayscale(1);display:block;" />
-          <div class="cluster-links">
-            <a href="#about">About Me</a>
-            <a href="#contact">Contacts</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <footer>
-      <span>© 2026 Sukanya Sripanha</span>
-      <span>Sydney, NSW</span>
-    </footer>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<!-- ════════════════════════════════════════
-     SECTION 2 — ABOUT
-════════════════════════════════════════ -->
-<section id="about">
-  <div class="page">
-    <div style="padding-top: 40px;">
-      <div class="section-header">
-        <h2 class="section-title">About Me</h2>
-        <nav class="section-nav">
-          <a href="#works">Works</a>
-          <a href="#contact">Contacts</a>
-        </nav>
-      </div>
-
-      <div class="about-grid">
-        <div>
-          <div class="about-text">
-            <p>I'm a multidisciplinary designer and interaction design master's student at UTS, with a background that spans marketing, visual communication, and event production. I'm drawn to the space where design meets people — building experiences that are grounded, considered, and human.</p>
-            <p>My practice is informed by film photography and a careful eye for visual storytelling. I bring creative rigour and collaborative energy to every project — and I'm always learning.</p>
-          </div>
-
-          <!-- Education -->
-          <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border);">
-            <h3 class="section-title" style="font-size: 15px; margin-bottom: 28px;">Education</h3>
-            <div class="edu-grid">
-
-              <div class="edu-item">
-                <div class="year">Present</div>
-                <div class="school">Master of Interaction Design</div>
-                <div class="degree">University of Technology Sydney</div>
-              </div>
-
-              <div class="edu-item">
-                <div class="year">2019 – 2022</div>
-                <div class="school">BSc Management (Marketing)</div>
-                <div class="degree">The University of Manchester</div>
-              </div>
-
-              <div class="edu-item">
-                <div class="year">2018 – 2019</div>
-                <div class="school">DipHE Business Management & Finance</div>
-                <div class="degree">Bellerbys College, Brighton</div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Skills -->
-          <div class="skills-strip">
-            <div class="skills-label">Skills & Tools</div>
-            <div class="skills-list">
-              <span>Film Photography</span>
-              <span>Visual Storytelling</span>
-              <span>Layout & Visual Communication</span>
-              <span>Adobe Illustrator</span>
-              <span>Adobe Lightroom</span>
-              <span>Procreate</span>
-              <span>Marketing Coordination</span>
-              <span>Event Coordination</span>
-              <span>Human-Centred Design</span>
-              <span>Digital Experience Design</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Photo — swap placeholder for <img class="about-photo" src="your-photo.jpg" alt="Sukanya Sripanha"> -->
-        <img class="about-photo" src="assets/main.png" alt="Sukanya Sripanha" />
-      </div>
-    </div>
-
-    <footer>
-      <span>© 2026 Sukanya Sripanha</span>
-      <span>Sydney, NSW</span>
-    </footer>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<!-- ════════════════════════════════════════
-     SECTION 3 — PROJECTS
-════════════════════════════════════════ -->
-<section id="projects">
-  <div class="page">
-    <div style="padding-top: 40px;">
-      <div class="section-header">
-        <h2 class="section-title">Works</h2>
-        <nav class="section-nav">
-          <a href="#about">About</a>
-          <a href="#contact">Contacts</a>
-        </nav>
-      </div>
-
-      <div class="project-list">
-
-        <a class="project-row" href="/freelance">
-          <span class="project-num">01</span>
-          <div>
-            <div class="project-title">Visual & Brand Work</div>
-            <p class="project-desc">Freelance photography, illustration, and digital asset design for artists, events, and independent creative projects — including album covers and music videos.</p>
-          </div>
-          <span class="project-tag">Freelance<br>2020–Present</span>
-        </a>
-
-        <a class="project-row" href="projects/interactive-museum/index.html">
-          <span class="project-num">02</span>
-          <div>
-            <div class="project-title">Interactive Museum</div>
-            <p class="project-desc">An immersive browser-based museum pairing classic artworks with ambient soundscapes and a sliding puzzle mechanic.</p>
-          </div>
-          <span class="project-tag">Interactive Media<br>2025</span>
-        </a>
-
-        <a class="project-row" href="projects/pip/index.html">
-          <span class="project-num">03</span>
-          <div>
-            <div class="project-title">PIP</div>
-            <p class="project-desc">A speculative wearable device that makes connecting at events effortless — tap to connect, surface a match, start a real conversation.</p>
-          </div>
-          <span class="project-tag">Product Design<br>2025</span>
-        </a>
-
-        <a class="project-row" href="projects/pet-connect/index.html">
-          <span class="project-num">04</span>
-          <div>
-            <div class="project-title">Pet Connect</div>
-            <p class="project-desc">A networked mobile app + smart collar system that uses pets as a bridge for meaningful human connection — designed for remote workers experiencing social isolation.</p>
-          </div>
-          <span class="project-tag">UX / UI Design<br>2025</span>
-        </a>
-
-      </div>
-    </div>
-
-    <footer>
-      <span>© 2026 Sukanya Sripanha</span>
-      <span>Sydney, NSW</span>
-    </footer>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<!-- ════════════════════════════════════════
-     SECTION 4 — CONTACT
-════════════════════════════════════════ -->
-<section id="contact">
-  <div class="page">
-    <div style="padding-top: 40px; padding-bottom: 80px;">
-      <div class="section-header">
-        <h2 class="section-title">Contact</h2>
-        <nav class="section-nav">
-          <a href="#works">Works</a>
-          <a href="#about">About</a>
-        </nav>
-      </div>
-
-      <div class="contact-body">
-        <div class="contact-row">
-          <span class="contact-label">Email</span>
-          <span class="contact-val">
-            <a href="mailto:sukanya.sripanha@gmail.com">sukanya.sripanha@gmail.com</a>
-          </span>
-        </div>
-        <div class="contact-row">
-          <span class="contact-label">Instagram</span>
-          <span class="contact-val">
-            <a href="https://www.instagram.com/alienated.tif/" target="_blank">@alienated.tif</a>
-          </span>
-        </div>
-        <div class="contact-row">
-          <span class="contact-label">LinkedIn</span>
-          <span class="contact-val">
-            <a href="https://www.linkedin.com/in/b-sripanha-1b5aa01a3/" target="_blank">b-sripanha</a>
-          </span>
-        </div>
-        <div class="contact-row">
-          <span class="contact-label">Based in</span>
-          <span class="contact-val">Sydney, NSW — open to remote</span>
-        </div>
-        <div class="contact-row">
-          <span class="contact-label">Languages</span>
-          <span class="contact-val">Thai (native) · English (C1) · German (A2)</span>
-        </div>
-      </div>
-    </div>
-
-    <footer>
-      <span>© 2026 Sukanya Sripanha</span>
-      <span>Sydney, NSW</span>
-    </footer>
-  </div>
-</section>
+<text class="tap" x="720" y="866" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="3" fill="#6B4466">T A P &#160; A N Y W H E R E &#160; T O &#160; E N T E R</text>
+<text x="40" y="884" font-size="10" fill="#8D8797">1/1</text>
+<text x="1380" y="884" font-size="16" font-weight="400" fill="#2B2630">bb</text>
+</svg>
+</a>
+</div>
+<script>
+(function(){
+  var lit=0;
+  function paint(){
+    for(var i=0;i<3;i++){
+      document.querySelectorAll('.bg'+i).forEach(function(el){el.setAttribute('fill', i===lit?'#B7A8C9':'#ECE7F1');});
+      document.querySelectorAll('.obj'+i).forEach(function(el){el.setAttribute('opacity', i===lit?'1':'0.45');});
+    }
+  }
+  paint();
+  var svg=document.querySelector('.wrap svg');
+  function fit(){
+    var w=window.innerWidth, h=window.innerHeight, vb='0 0 1440 900';
+    if (h > w) vb = w < 700 ? '420 20 600 870' : '250 20 940 870';   /* phone / iPad portrait */
+    svg.setAttribute('viewBox', vb);
+  }
+  fit(); window.addEventListener('resize', fit);
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){lit=(lit+1)%3;paint();},1400);
+})();
+</script>
+<!-- sound: small YouTube mini player (kept visible while playing, per YouTube's embed rules) -->
+<style id="bbSoundStyle">
+#bbSound{position:fixed;left:16px;bottom:16px;z-index:50;font-family:'DM Mono','Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:#2B2630}
+#bbSound button{font:inherit;letter-spacing:inherit;background:#F7F5F1;border:1px solid #2B2630;color:#2B2630;padding:7px 10px;cursor:pointer}
+#bbSound button:hover{background:#2B2630;color:#F7F5F1}
+#bbSound .box{position:absolute;left:0;bottom:calc(100% + 8px);width:260px;height:58px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s}
+#bbSound.on .box{opacity:1;pointer-events:auto}
+#bbSound .box iframe,#bbSound .box #bbSoundPlayer{position:absolute;left:-36px;top:-64px;width:332px;height:187px;border:0}
+#bbSound .cr{display:none}
+#bbSound .by{margin-left:8px;font-size:9px;letter-spacing:.04em;color:#8D8797;opacity:0;transition:opacity .5s}
+#bbSound.on .by{opacity:1}
+#bbSound .by a{color:#6B4466;text-decoration:none}
+</style>
+<div id="bbSound" aria-label="Background sound">
+  <div class="box"><div id="bbSoundPlayer"></div><div class="cr">give your brain a break · <a href="https://www.youtube.com/watch?v=6cEPhoy6nKE" target="_blank" rel="noopener">Ambient2K</a></div></div>
+  <button type="button" id="bbSoundBtn">SOUND ON</button><span class="by">give your brain a break · <a href="https://www.youtube.com/watch?v=6cEPhoy6nKE" target="_blank" rel="noopener">Ambient2K</a></span>
+</div>
+<script id="bbSoundScript">
+(function(){
+  if(window.bbSoundInit) return; window.bbSoundInit=true;
+  var VID='6cEPhoy6nKE', wrap=document.getElementById('bbSound'), btn=document.getElementById('bbSoundBtn'), player=null, ready=false, want=false;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var t=parseFloat(get('bbSoundT')||'0')||0;
+  if(get('bbSoundOn')==='1'){btn.textContent='CONTINUE LISTENING';}
+  ['click','mousedown','touchstart'].forEach(function(e){wrap.addEventListener(e,function(ev){ev.stopPropagation();},true);});
+  function make(){
+    player=new YT.Player('bbSoundPlayer',{width:332,height:187,videoId:VID,playerVars:{start:Math.floor(t),rel:0,playsinline:1},
+      events:{onReady:function(){ready=true; if(want){player.playVideo();}}}});
+  }
+  window.onYouTubeIframeAPIReady=make;
+  var s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  function on(){ wrap.classList.add('on'); btn.textContent='SOUND OFF'; set('bbSoundOn','1'); want=true; if(ready) player.playVideo(); }
+  function off(){ wrap.classList.remove('on'); btn.textContent='SOUND ON'; set('bbSoundOn','0'); want=false; if(ready){ set('bbSoundT', String(player.getCurrentTime()||0)); player.pauseVideo(); } }
+  window.bbSoundStart=on;
+  btn.addEventListener('click',function(ev){ ev.preventDefault(); wrap.classList.contains('on')?off():on(); });
+  window.addEventListener('pagehide',function(){ if(ready){ try{ set('bbSoundT', String(player.getCurrentTime()||0)); }catch(e){} } });
+})();
+</script>
+<!-- /sound -->
+<script>
+(function(){
+  var link=document.querySelector('.wrap a[href="/home/"]'); if(!link) return;
+  var sb=document.getElementById('bbSoundBtn'); if(sb && sb.textContent!=='SOUND OFF') sb.textContent='SOUND ON';
+  function runScripts(root){ root.querySelectorAll('script').forEach(function(o){ var n=document.createElement('script'); if(o.src) n.src=o.src; else n.textContent=o.textContent; o.replaceWith(n); }); }
+  link.addEventListener('click',function(ev){
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey) return;
+    ev.preventDefault();
+    if(window.bbSoundStart) window.bbSoundStart();
+    fetch('/home/').then(function(r){return r.text();}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      var keep=document.getElementById('bbSound');
+      doc.querySelectorAll('#bbSound, #bbSoundScript').forEach(function(n){n.remove();});
+      doc.querySelectorAll('style').forEach(function(n){ if(n.textContent.indexOf('#bbSound')>-1) n.remove(); });
+      document.head.querySelectorAll('style, link[rel=stylesheet]').forEach(function(n){ if(n.textContent.indexOf('#bbSound')<0) n.remove(); });
+      doc.head.querySelectorAll('style, link[rel=stylesheet]').forEach(function(n){ document.head.appendChild(n); });
+      document.title=doc.title;
+      document.body.className=doc.body.className; document.body.setAttribute('style', doc.body.getAttribute('style')||'');
+      var keepS=document.getElementById('bbSoundStyle'), keepJ=document.getElementById('bbSoundScript');
+      Array.from(document.body.children).forEach(function(n){ if(n!==keep && n!==keepS && n!==keepJ) n.remove(); });
+      Array.from(doc.body.children).forEach(function(n){ document.body.insertBefore(n, keep); });
+      history.pushState({bb:'home'},'','/home/');
+      window.scrollTo(0,0);
+      runScripts(document.body);
+    }).catch(function(){ location.href='/home/'; });
+  });
+  window.addEventListener('popstate',function(){ location.reload(); });
+})();
+</script>
 
 </body>
 </html>

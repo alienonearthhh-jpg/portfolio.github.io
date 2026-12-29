@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sukanya Sripanha — Interaction Design</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=IBM+Plex+Sans+Thai:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2B2630;--muted:#8D8797;--body:#4A4352;--rule:#D8D2DE;--border:#D8D2DE;--accent:#6B4466;--paper:#F7F5F1}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Mono','IBM Plex Sans Thai',monospace}
+  a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
+  button{font-family:inherit}
+  .page{max-width:1120px;margin:0 auto;padding:32px 40px 40px}
+  nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:11px;letter-spacing:.08em}
+  .logo{font-size:22px}
+  .links{display:flex;gap:28px;flex-wrap:wrap}
+  .accent{color:var(--accent)}
+  header{padding:88px 0 64px;text-align:center}
+  h1{margin:0;font-size:clamp(22px,3.2vw,36px);font-weight:700;letter-spacing:.04em;line-height:1.15}
+  .pitch{margin:18px auto 0;max-width:560px;font-size:13px;line-height:1.7;color:var(--body)}
+  .where{margin:14px 0 0;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+  #work{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .list{flex:999 1 560px;min-width:0}
+  .more-label{margin:28px 0 8px;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+  .row{border-top:1px solid var(--rule)}
+  .row.on{border-top-color:var(--ink)}
+  .row button{width:100%;background:none;border:0;padding:14px 0;cursor:pointer;text-align:left;color:var(--ink);display:block}
+  .row.small button{padding:10px 0}
+  .shift{display:block;transition:transform .35s ease}
+  .row.offset .shift{transform:translateX(14%)}
+  .row.on .shift{transform:translateX(28px)}
+  .no{display:block;font-size:11px;color:var(--muted)}
+  .line{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+  .title{font-weight:700;font-size:14px;letter-spacing:.06em;transition:color .25s}
+  .row.small .title{font-size:12px}
+  .row.on .title{color:var(--accent)}
+  .thai{font-family:'IBM Plex Sans Thai',sans-serif;font-weight:400;letter-spacing:0;color:var(--accent)}
+  .box{display:inline-flex;align-items:center;justify-content:center;width:52px;height:39px;background:#ECE7F1;transition:width .35s ease,height .35s ease;overflow:hidden;white-space:nowrap;font-size:9px;letter-spacing:.06em;color:#4A4352;background-size:cover;background-position:center}
+  .row.small .box{width:36px;height:27px}
+  .row.on .box{width:168px;height:126px}
+  .row.small.on .box{width:120px;height:90px}
+  .meta{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .drop{overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease,opacity .3s ease}
+  .row.on .drop{max-height:420px;opacity:1}
+  .drop-in{display:flex;flex-wrap:wrap;gap:24px;padding:4px 0 22px 28px}
+  .drop-in>div{flex:1 1 240px;min-width:0}
+  .lbl{margin:0 0 4px;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+  .lbl.accent{color:var(--accent)}
+  .drop p.txt{margin:0;font-size:12px;line-height:1.7}
+  .drop p.txt.soft{color:var(--body)}
+  .open{align-self:flex-end;font-size:11px;letter-spacing:.08em;color:var(--accent)}
+  .open.soon{color:var(--muted)}
+  aside{flex:1 1 200px;max-width:240px;min-width:180px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  aside img{width:120px;height:90px;object-fit:cover;filter:grayscale(1);display:block;mix-blend-mode:multiply}
+  .side-links{display:flex;flex-direction:column;gap:12px;text-align:right;margin-top:10px;font-size:11px;letter-spacing:.08em}
+  footer{margin-top:72px;padding:24px 0 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:10px;letter-spacing:.04em;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .cvrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:11px;line-height:1.6}
+  .cvrow b{letter-spacing:.04em}.cvw,.cvm{color:var(--muted)}
+  .wall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .wall span{aspect-ratio:1/1;display:flex;align-items:flex-end;padding:6px;box-sizing:border-box;font-size:8px;letter-spacing:.06em;color:var(--ink);background-size:cover;background-position:center}
+  #about img{mix-blend-mode:multiply}
+  @media (max-width:700px){.wall{grid-template-columns:repeat(3,1fr)} #about>div{gap:28px!important}}
+  @media (max-width:640px){
+    .page{padding:24px 20px 32px}
+    header{padding:56px 0 40px}
+    .row.offset .shift{transform:none}
+    .row.on .shift{transform:translateX(12px)}
+    .drop-in{padding-left:12px}
+    aside{max-width:none;align-items:flex-start}
+    .side-links{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav>
+  <a href="/" class="logo">bb</a>
+  <div class="links">
+    <a href="#work">WORK</a>
+    <a href="#about">ABOUT</a>
+    <a href="#archive">ARCHIVE</a>
+    <a href="/assets/resume.pdf" target="_blank" rel="noopener">RÉSUMÉ ↓</a>
+    <a href="mailto:sukanya.sripanha@gmail.com" class="accent">CONTACT</a>
+  </div>
+</nav>
+
+<header id="top">
+  <h1>I'M B<br>INTERACTION DESIGNER</h1>
+  <p class="pitch">I design for the moment someone decides whether something is for them: the first hello, the first tap, the first time a space feels like it understands you.</p>
+  <p class="where">SYDNEY · OPEN TO UX/UI, INTERACTION &amp; CURATORIAL ROLES</p>
+</header>
+
+<section id="work">
+  <div class="list" id="list"></div>
+  <aside>
+    <img src="/assets/1.jpg" alt="">
+    <img src="/assets/2.jpg" alt="">
+    <img src="/assets/3.jpg" alt="">
+    <div class="side-links">
+      <a href="#about" class="accent">ABOUT ME</a>
+      <a href="mailto:sukanya.sripanha@gmail.com" class="accent">SAY HI</a>
+    </div>
+  </aside>
+</section>
+
+<!-- 3 · ABOUT / CV -->
+<section id="about" style="margin-top: 96px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.1em; color: #8D8797; border-bottom: 1px solid #2B2630; padding-bottom: 8px; margin-bottom: 28px"><span>ABOUT ME</span><span></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 18px; font-size: 13px; line-height: 1.8">I grew up in Isan, in the northeast of Thailand, and I've spent the last twelve years living in New Zealand, the UK and now Sydney. Moving that often turned me into a bit of an observer. I notice the small things: what people keep, how they set up a room, the little details that make a strange new place start to feel like home. And honestly, that's what I want to make for other people too.</p>
+<p style="margin: 0 0 18px; font-size: 13px; line-height: 1.8; color: #4A4352">That moment is what I design for. I started out in marketing, spent years behind a film camera, and worked backstage at music festivals looking after artists. Looking back, all of it was about reading people before they say anything. Now, in the Master of Interaction Design at UTS, I turn that into research, prototypes and objects: listening first, then making quickly, in Figma, in code and in the hand.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.8; color: #4A4352">Lately I keep coming back to work that helps people understand themselves: wellbeing, memory, and keeping culture alive as it travels with us. I've also started bringing ideas from physics, like energy and light, into how I think about objects. Can a thing hold a feeling? I really want to find out.</p>
+</div>
+<div style="flex: 0 1 240px; min-width: 180px">
+<img src="/assets/main.png" alt="B as a child in Isan" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; filter: grayscale(1)">
+</div>
+</div>
+
+<div id="resume" style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 56px">
+<div>
+<p style="margin: 0 0 14px; font-size: 10px; letter-spacing: 0.1em; color: #8D8797; border-bottom: 1px dashed #D8D2DE; padding-bottom: 8px">EXPERIENCE</p>
+<div class="cvrow"><span class="cvw">2026 —</span><span><b>DESIGNER (REMOTE)</b><br><span class="cvm">City Quokka, student app · Sydney</span></span></div>
+<div class="cvrow"><span class="cvw">2024</span><span><b>EVENT COORDINATION &amp; ARTIST LIAISON</b><br><span class="cvm">Mahorasop Festival &amp; ASEAN Music Festival, Thailand · Grrrl Gang, Door Plant, Peach Pit</span></span></div>
+<div class="cvrow"><span class="cvw">Jan – Mar 2024</span><span><b>MARKETING COORDINATOR (TRAINEE)</b><br><span class="cvm">Toneyes</span></span></div>
+<div class="cvrow"><span class="cvw">2020 —</span><span><b>FREELANCE CREATIVE</b><br><span class="cvm">Photography, illustration, music videos &amp; album covers</span></span></div>
+<div class="cvrow"><span class="cvw">2021 – 2022</span><span><b>CREATIVE DIRECTOR (VOLUNTEER)</b><br><span class="cvm">Manchester Thai Society</span></span></div>
+<div class="cvrow"><span class="cvw">2020</span><span><b>MARKETING ASSISTANT</b><br><span class="cvm">Asia Frontier Capital · remote, Hong Kong</span></span></div>
+<div class="cvrow"><span class="cvw">2018 – 2019</span><span><b>TRAINEE</b><br><span class="cvm">OutSkin Sportswear (Cuore) · cycling apparel production</span></span></div>
+</div>
+<div>
+<p style="margin: 0 0 14px; font-size: 10px; letter-spacing: 0.1em; color: #8D8797; border-bottom: 1px dashed #D8D2DE; padding-bottom: 8px">EDUCATION</p>
+<div class="cvrow"><span class="cvw">Present</span><span><b>MASTER OF INTERACTION DESIGN</b><br><span class="cvm">University of Technology Sydney</span></span></div>
+<div class="cvrow"><span class="cvw">2019 — 2022</span><span><b>BSC MANAGEMENT (MARKETING)</b><br><span class="cvm">The University of Manchester</span></span></div>
+<div class="cvrow"><span class="cvw">2018 — 2019</span><span><b>DIPHE BUSINESS MANAGEMENT &amp; FINANCE</b><br><span class="cvm">Bellerbys College, Brighton</span></span></div>
+
+<p style="margin: 28px 0 10px; font-size: 10px; letter-spacing: 0.1em; color: #8D8797; border-bottom: 1px dashed #D8D2DE; padding-bottom: 8px">SKILLS &amp; TOOLS</p>
+<p style="margin: 0; font-size: 11px; line-height: 2; word-spacing: .3em">User research · Usability testing · Field studies · Wireframing &amp; prototyping (Figma) · HTML/CSS/JS · p5.js · Arduino · Film photography · Visual storytelling · Illustrator · Lightroom · Procreate · Event &amp; artist coordination</p>
+<p style="margin: 18px 0 0; font-size: 11px">Thai (native) · English (C1) · German (A2)</p>
+</div>
+</div>
+</section>
+
+<!-- 4 · ARCHIVE WALL -->
+<section id="archive" style="margin-top: 96px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.1em; color: #8D8797; border-bottom: 1px solid #2B2630; padding-bottom: 8px; margin-bottom: 20px"><span>ARCHIVE · EVERYTHING ELSE</span><span>SHUFFLES EVERY FEW SECONDS</span></div>
+<div class="wall" id="wall">
+<!-- filled by script -->
+</div>
+</section>
+
+<footer>
+  <span>© 2026 Sukanya Sripanha</span>
+  <span><a href="/assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> · <a href="mailto:sukanya.sripanha@gmail.com">sukanya.sripanha@gmail.com</a> · <a href="https://www.linkedin.com/in/b-sripanha-1b5aa01a3/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/alienated.tif/" target="_blank" rel="noopener">Instagram</a> · Sydney, NSW</span>
+</footer>
+
+</div>
+
+<script>
+/* ─── EDIT YOUR WORKS HERE ───────────────────────────────
+   link:   case study page (leave '' to show "CASE STUDY SOON")
+   images: frames that loop in the little box (leave [] for grey placeholders)
+──────────────────────────────────────────────────────── */
+var WORKS = [
+  { title: 'THE LINE', meta: 'Designer · Team of 4 · 2026 · OzCHI 2026 Honourable Mention', link: '/projects/the-line/', images: [],
+    wall: 'A call to yourself, for informal carers. Turn a dial to a line from 0 to 9, speak if you want to, and colour and sound hold the feeling for you, without having to name it.',
+    think: 'I was the main designer on the prototype: research and ideation with the team, lo-fi to hi-fi, plus the video and visuals.' },
+  { title: 'FRAGMENTS OF HOME', thai: 'ชายผ้าถุงแม่', meta: 'Solo · TEI 2027 Student Design Competition · 2026–', link: '', images: [],
+    wall: "Soldiers in Thailand carry the hem of their mother's sarong for protection: sacred power that needs no ceremony. A fragment of a loved one's cloth lives in a home-shaped pocket by day, and returns to a fabric lamp by night that casts its texture into a new room.",
+    think: "If no single place feels like home, can home be stitched from the traces a body collects across places? Next, from the TEI chairs' feedback: let the light change as the cloth softens and wears, so the lamp shows its life with the carrier." },
+  { title: 'PIP', meta: 'Team · User research, interaction & feature design · 2025', link: '/projects/pip/', images: ['/projects/pip/pip_flatlay.jpg', '/projects/pip/pip_devices_pair.png'],
+    wall: 'A wearable badge that makes the first hello at events less awkward. Arduino, NFC and a tiny screen. Shown at UTS Techfest.',
+    think: 'Interviews first, features second, and always asking who we were designing for.' },
+  { title: 'JOBUDDY', thai: 'with Tabby', meta: 'Design lead · Team of 6 · 2026', link: '', images: [],
+    wall: 'A career community for "job explorers". Tabby, a reworked Pip device, starts the conversation in person; the JoBuddy app keeps it going.',
+    think: "We reused Pip's model instead of starting over. The field study then reframed \"job seekers\" as \"job explorers\"." },
+  { title: 'FILM PHOTOGRAPHY', meta: 'Freelance · 2020–', link: '/freelance/', more: true, images: ['/freelance/dr-reub/photo1.jpg', '/freelance/dr-reub/photo2.jpg', '/freelance/dr-reub/photo3.jpg'],
+    wall: 'Film photography with independent musicians and community organisations.',
+    think: 'Slow, considered, every frame chosen.' },
+  { title: 'DOOR PLANT — IBLY', meta: 'Director & creator · Music video · 2026', link: '/freelance/doorplant/', more: true, images: ['/freelance/doorplant/dp-3.png', '/freelance/doorplant/dp-6.png', '/freelance/doorplant/dp-9.png'],
+    wall: 'A music video for Door Plant\'s "I\'ve Been Lost In You". I made everything except the song: concept, storyboard, shoot and edit.',
+    think: 'Paper Star is the story concept that carried the process from storyboard to screen, and into a p5.js typography poster.' },
+  { title: 'INTERACTIVE MUSEUM', meta: 'Interactive media · 2025', link: '/projects/interactive-museum/', more: true, images: ['/projects/interactive-museum/process_concept.jpg', '/projects/interactive-museum/process_interaction_portrait.jpg', '/projects/interactive-museum/process_sounddesign.jpg'],
+    wall: 'A browser-based museum pairing classic artworks with ambient soundscapes and a sliding puzzle.',
+    think: 'Visitors piece each work together before they see it whole.' }
+];
+var FRAME_MS = 700;
+
+(function () {
+  var shades = ['#ECE7F1', '#D9CFE4', '#B7A8C9', '#CFC4DA', '#E4DDEA', '#C2B4D3', '#A897BD'];
+  var list = document.getElementById('list');
+  var rows = [], active = -1, pinned = -1, tick = 0, moreDone = false, mainCount = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+  WORKS.forEach(function (w, i) {
+    if (w.more && !moreDone) { moreDone = true; var p = document.createElement('p'); p.className = 'more-label'; p.textContent = 'MORE WORK'; list.appendChild(p); }
+    if (!w.more) mainCount++;
+    var row = document.createElement('div');
+    row.className = 'row' + (w.more ? ' small' : '') + (!w.more && i % 2 ? ' offset' : '');
+    var open = w.link
+      ? '<a class="open" href="' + w.link + '">OPEN CASE STUDY →</a>'
+      : '<span class="open soon">CASE STUDY SOON</span>';
+    row.innerHTML =
+      '<button type="button" aria-expanded="false">' +
+        '<span class="shift"><span class="no">' + (i + 1) + '</span>' +
+        '<span class="line"><span class="title">' + esc(w.title) + (w.thai ? ' <span class="thai">' + esc(w.thai) + '</span>' : '') + '</span>' +
+        '<span class="box" aria-hidden="true"></span></span>' +
+        '<span class="meta">' + esc(w.meta) + '</span></span>' +
+      '</button>' +
+      '<div class="drop"><div class="drop-in">' +
+        '<div><p class="lbl accent">WHAT IT IS</p><p class="txt">' + esc(w.wall) + '</p></div>' +
+        '<div><p class="lbl">THINKING</p><p class="txt soft">' + esc(w.think) + '</p></div>' +
+        open +
+      '</div></div>';
+    var btn = row.querySelector('button');
+    btn.addEventListener('mouseenter', function () { if (pinned < 0) set(i); });
+    btn.addEventListener('focus', function () { if (pinned < 0) set(i); });
+    btn.addEventListener('click', function () { pinned = (pinned === i) ? -1 : i; set(pinned < 0 ? -1 : i); });
+    list.appendChild(row);
+    rows.push({ el: row, btn: btn, box: row.querySelector('.box'), w: w });
+  });
+  var end = document.createElement('div'); end.style.borderTop = '1px solid #D8D2DE'; list.appendChild(end);
+  list.addEventListener('mouseleave', function () { if (pinned < 0) set(-1); });
+
+  function frames(w) { return w.images && w.images.length ? w.images.length : 4; }
+  function paintBox(r, i) {
+    var on = i === active, f = on ? tick % frames(r.w) : 0;
+    if (r.w.images && r.w.images.length) {
+      r.box.style.backgroundImage = 'url("' + r.w.images[f] + '")';
+      r.box.textContent = '';
+    } else {
+      r.box.style.backgroundImage = '';
+      r.box.style.background = shades[(i + f * 2) % shades.length];
+      r.box.textContent = on ? '[ ' + (f + 1) + '/' + frames(r.w) + ' ]' : '';
+    }
+  }
+  function set(i) {
+    active = i; tick = 0;
+    rows.forEach(function (r, j) {
+      r.el.classList.toggle('on', j === i);
+      r.btn.setAttribute('aria-expanded', j === i ? 'true' : 'false');
+      paintBox(r, j);
+    });
+  }
+  set(-1);
+  if (!reduce) setInterval(function () { if (active >= 0) { tick++; paintBox(rows[active], active); } }, FRAME_MS);
+})();
+
+/* ─── ARCHIVE WALL: add image paths to show real pictures ─── */
+var ARCHIVE = [
+  { label: 'pip · flatlay', img: '/projects/pip/pip_flatlay.jpg' }, { label: 'pip · devices', img: '/projects/pip/pip_devices_pair.png' },
+  { label: 'door plant', img: '/freelance/doorplant/000004.jpg' }, { label: 'door plant', img: '/freelance/doorplant/000014.jpg' },
+  { label: 'door plant · ibly', img: '/freelance/doorplant/dp-6.png' }, { label: 'dr.reub', img: '/freelance/dr-reub/photo1.jpg' },
+  { label: 'dr.reub · poster', img: '/freelance/dr-reub/poster.png' }, { label: 'gss', img: '/freelance/gss/hero.jpg' },
+  { label: 'museum · concept', img: '/projects/interactive-museum/process_concept.jpg' }, { label: 'museum · nara', img: '/projects/interactive-museum/narainmuseum.GIF' },
+  { label: 'pet connect', img: '/projects/pet-connect/hero.png' }, { label: 'pottery', img: '/assets/landing/pottery.jpg' },
+  { label: 'tulips', img: '/assets/landing/tulips.jpg' }, { label: 'photobooth', img: '/assets/landing/photobooth.jpg' },
+  { label: 'the line · [add]' }, { label: 'fragments of home · [add]' }, { label: 'tabby · [add]' }, { label: 'grrrl gang · festival', img: '/freelance/events/assets/grrl-gang-1.jpg' }
+];  // e.g. { label: 'pottery', img: '/assets/landing/pottery.jpg' }
+(function () {
+  var shades = ['#ECE7F1', '#D9CFE4', '#B7A8C9', '#CFC4DA', '#E4DDEA', '#C2B4D3', '#A897BD'];
+  var wall = document.getElementById('wall'), cells = [], step = 0;
+  ARCHIVE.forEach(function () { var s = document.createElement('span'); wall.appendChild(s); cells.push(s); });
+  function paint() {
+    cells.forEach(function (c, i) {
+      var k = (i * 7 + step * 3) % ARCHIVE.length, a = ARCHIVE[k];
+      c.textContent = a.label;
+      c.style.backgroundColor = shades[(k + step) % shades.length];
+      c.style.backgroundImage = a.img ? 'url("' + a.img + '")' : '';
+    });
+  }
+  paint();
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) setInterval(function () { step++; paint(); }, 2800);
+})();
+</script>
+<!-- sound: small YouTube mini player (kept visible while playing, per YouTube's embed rules) -->
+<style id="bbSoundStyle">
+#bbSound{position:fixed;left:16px;bottom:16px;z-index:50;font-family:'DM Mono','Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:#2B2630}
+#bbSound button{font:inherit;letter-spacing:inherit;background:#F7F5F1;border:1px solid #2B2630;color:#2B2630;padding:7px 10px;cursor:pointer}
+#bbSound button:hover{background:#2B2630;color:#F7F5F1}
+#bbSound .box{position:absolute;left:0;bottom:calc(100% + 8px);width:260px;height:58px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s}
+#bbSound.on .box{opacity:1;pointer-events:auto}
+#bbSound .box iframe,#bbSound .box #bbSoundPlayer{position:absolute;left:-36px;top:-64px;width:332px;height:187px;border:0}
+#bbSound .cr{display:none}
+#bbSound .by{margin-left:8px;font-size:9px;letter-spacing:.04em;color:#8D8797;opacity:0;transition:opacity .5s}
+#bbSound.on .by{opacity:1}
+#bbSound .by a{color:#6B4466;text-decoration:none}
+</style>
+<div id="bbSound" aria-label="Background sound">
+  <div class="box"><div id="bbSoundPlayer"></div><div class="cr">give your brain a break · <a href="https://www.youtube.com/watch?v=6cEPhoy6nKE" target="_blank" rel="noopener">Ambient2K</a></div></div>
+  <button type="button" id="bbSoundBtn">SOUND ON</button><span class="by">give your brain a break · <a href="https://www.youtube.com/watch?v=6cEPhoy6nKE" target="_blank" rel="noopener">Ambient2K</a></span>
+</div>
+<script id="bbSoundScript">
+(function(){
+  if(window.bbSoundInit) return; window.bbSoundInit=true;
+  var VID='6cEPhoy6nKE', wrap=document.getElementById('bbSound'), btn=document.getElementById('bbSoundBtn'), player=null, ready=false, want=false;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var t=parseFloat(get('bbSoundT')||'0')||0;
+  if(get('bbSoundOn')==='1'){btn.textContent='CONTINUE LISTENING';}
+  ['click','mousedown','touchstart'].forEach(function(e){wrap.addEventListener(e,function(ev){ev.stopPropagation();},true);});
+  function make(){
+    player=new YT.Player('bbSoundPlayer',{width:332,height:187,videoId:VID,playerVars:{start:Math.floor(t),rel:0,playsinline:1},
+      events:{onReady:function(){ready=true; if(want){player.playVideo();}}}});
+  }
+  window.onYouTubeIframeAPIReady=make;
+  var s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  function on(){ wrap.classList.add('on'); btn.textContent='SOUND OFF'; set('bbSoundOn','1'); want=true; if(ready) player.playVideo(); }
+  function off(){ wrap.classList.remove('on'); btn.textContent='SOUND ON'; set('bbSoundOn','0'); want=false; if(ready){ set('bbSoundT', String(player.getCurrentTime()||0)); player.pauseVideo(); } }
+  window.bbSoundStart=on;
+  btn.addEventListener('click',function(ev){ ev.preventDefault(); wrap.classList.contains('on')?off():on(); });
+  window.addEventListener('pagehide',function(){ if(ready){ try{ set('bbSoundT', String(player.getCurrentTime()||0)); }catch(e){} } });
+})();
+</script>
+<!-- /sound -->
+
+</body>
+</html>
